@@ -73,7 +73,32 @@
     justify-content: space-between;
     align-items: center;
     gap: 16px;
+    position: relative;
   }
+  /* --- STILI FESTIVITA' (Solo decorazioni Header/Logo, zero alterazioni layout) --- */
+  body.holiday-natale header {
+    background: linear-gradient(135deg, #7f1d1d 0%, #14532d 100%);
+    border-color: rgba(255, 255, 255, 0.45);
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.35), 0 0 26px rgba(239, 68, 68, 0.35);
+  }
+  body.holiday-pasqua header {
+    background: linear-gradient(135deg, #6b21a8 0%, #db2777 55%, #059669 100%);
+    border-color: rgba(244, 114, 182, 0.55);
+    box-shadow: 0 0 14px rgba(236, 72, 153, 0.45);
+  }
+  body.holiday-halloween header {
+    background: linear-gradient(135deg, #4c1d95 0%, #c2410c 100%);
+    border-color: rgba(249, 115, 22, 0.65);
+    box-shadow: 0 0 16px rgba(249, 115, 22, 0.5), 0 0 28px rgba(124, 58, 237, 0.35);
+  }
+  #holidayCanvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 99999;
+  }
+
   .header-content { flex: 1; display: flex; flex-direction: column; gap: 6px; }
   header h1 {
     margin: 0;
@@ -84,8 +109,20 @@
     font-weight: 400;
   }
   .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
-  .header-logo-wrap { display: flex; align-items: center; justify-content: center; }
+  .header-logo-wrap { position: relative; display: flex; align-items: center; justify-content: center; }
   .header-logo { max-height: 55px; max-width: 180px; object-fit: contain; display: block; }
+  .title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .title-holiday-badge {
+    font-size: 18px;
+    line-height: 1;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35));
+    pointer-events: none;
+  }
   .meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; }
   .meta-item { display: flex; flex-direction: column; min-width: 100px; }
   .meta-item span { font-size: 9.5px; color: #fca5a5; text-transform: uppercase; font-weight: bold; }
@@ -109,7 +146,8 @@
   }
   .btn-icon-header:hover { background: #fff; color: var(--primary); }
   .days-nav-wrapper { position: sticky; top: 0; z-index: 100; background: var(--bg); padding: 6px 0 8px 0; margin-bottom: 6px; backdrop-filter: blur(8px); }
-  .days-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0 2px 6px 2px; }
+  .days-top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; padding: 0 2px 6px 2px; }
+  .top-bar-btns { display: inline-flex; align-items: center; gap: 6px; }
   .page-indicator { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
   .rest-timer-box { display: inline-flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--border); padding: 3px 8px; border-radius: 7px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
   .timer-display { font-family: monospace, -apple-system, sans-serif; font-size: 13px; font-weight: 800; color: var(--accent); letter-spacing: 1px; min-width: 42px; text-align: center; transition: opacity 0.2s; }
@@ -121,6 +159,8 @@
   .btn-reset-sets { background: var(--th-bg); border: 1px solid var(--border); color: var(--muted); font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 7px; cursor: pointer; transition: all 0.2s; user-select: none; white-space: nowrap; }
   .btn-reset-sets:hover { color: var(--text); background: var(--card); }
   .btn-reset-sets.confirming { border-color: #ef4444 !important; color: #ef4444 !important; background: rgba(239, 68, 68, 0.1) !important; font-weight: 700 !important; transform: scale(0.98); }
+  .btn-snowplow { border-color: rgba(56, 189, 248, 0.45); color: #0284c7; }
+  [data-theme="dark"] .btn-snowplow, [data-theme="amoled"] .btn-snowplow { color: #38bdf8; }
   .days-nav { display: inline-flex; gap: 2px; overflow-x: auto; padding: 3px; background: var(--th-bg); border: 1px solid var(--border); border-radius: 10px; -webkit-overflow-scrolling: touch; scrollbar-width: none; max-width: 100%; }
   .days-nav::-webkit-scrollbar { display: none; }
   .day-tab { background: transparent; border: none; color: var(--muted); font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 7px; cursor: pointer; white-space: nowrap; transition: all 0.2s; display: flex; align-items: center; gap: 6px; user-select: none; }
@@ -229,18 +269,22 @@
     .container { max-width: 100%; }
     header { background: #800000 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .desktop-table { display: table !important; }
-    .mobile-cards, .btn-history, .btn-notes, .anim-thumb, .header-actions-right, .days-nav-wrapper, .days-top-bar { display: none !important; }
+    .mobile-cards, .btn-history, .btn-notes, .anim-thumb, .header-actions-right, .days-nav-wrapper, .days-top-bar, #holidayCanvas, .title-holiday-badge { display: none !important; }
     .days-container { overflow: visible !important; min-height: auto !important; }
     .day-block { display: block !important; opacity: 1 !important; transform: none !important; animation: none !important; margin-bottom: 20px !important; }
     .kg-input { border: none !important; background: transparent !important; text-align: center; }
   }
 </style>
 </head>
-<body>
+<body class="holiday-natale">
+<canvas id="holidayCanvas"></canvas>
 <div class="container">
   <header>
-    <div class="header-content">
-      <h1>APEX // PERFORMANCE LAB</h1>
+   <div class="header-content">
+      <div class="title-row">
+        <h1>APEX // PERFORMANCE LAB</h1>
+        <span class="title-holiday-badge">🎅🎄</span>
+      </div>
       <div class="meta">
         <div class="meta-item"><span>Atleta</span><b>Giovanni</b></div>
         <div class="meta-item"><span>Istruttore</span><b>Giovanni</b></div>
@@ -265,7 +309,10 @@
         <button type="button" class="btn-timer" id="timerResetBtn" title="Reset">&#8635;&#xFE0E;</button>
       </div>
     </div>
-    <button type="button" id="btnResetDaySets" class="btn-reset-sets" title="Azzera le serie spuntate di questo giorno">Azzera serie</button>
+    <div class="top-bar-btns">
+      <button type="button" id="btnSnowplow" class="btn-reset-sets btn-snowplow" title="Spazza via la neve accumulata">🚜 Spazzaneve</button>
+      <button type="button" id="btnResetDaySets" class="btn-reset-sets" title="Azzera le serie spuntate di questo giorno">Azzera serie</button>
+    </div>
   </div>
   <div class="days-nav" id="daysNav"><button type="button" class="day-tab active" data-index="0">Giorno 1</button><button type="button" class="day-tab" data-index="1">Giorno 2</button><button type="button" class="day-tab" data-index="2">Giorno 3</button></div>
 </div>
@@ -1095,6 +1142,8 @@
   (function() {
     let db = null;
     const athletePath = 'atleti/Giovanni';
+    const holidayMode = 'natale';
+    const sheetIdForSnow = '0f8c5c52cc';
     try {
       const firebaseConfig = {
         apiKey: "AIzaSyCJFlbIvW58wczqnDHNeZwm-A5zkmCLHXE",
@@ -1853,6 +1902,303 @@
     window.addEventListener('click', (e) => {
       if (e.target === notesModal) notesModal.classList.remove('active');
     });
+
+    // =====================================================================
+    // MOTORE EFFETTI FESTIVI (NATALE FISICA CON PERSISTENZA / PASQUA / HALLOWEEN)
+    // =====================================================================
+    const hCanvas = document.getElementById('holidayCanvas');
+    if (hCanvas && holidayMode !== 'normale') {
+      const ctx = hCanvas.getContext('2d');
+      let vw = hCanvas.width = window.innerWidth;
+      let vh = hCanvas.height = window.innerHeight;
+      window.addEventListener('resize', () => {
+        vw = hCanvas.width = window.innerWidth;
+        vh = hCanvas.height = window.innerHeight;
+      });
+
+      if (holidayMode === 'natale') {
+        const BINS = 90;
+        const MAX_PILE = 20;
+        const snowStorageKey = 'apex_snow_piles_' + sheetIdForSnow;
+        let savedPiles = {};
+        try {
+          savedPiles = JSON.parse(localStorage.getItem(snowStorageKey) || '{}');
+        } catch(e) { savedPiles = {}; }
+
+        function getPile(id) {
+          if (!savedPiles[id] || savedPiles[id].length !== BINS) {
+            savedPiles[id] = new Array(BINS).fill(0);
+          }
+          return savedPiles[id];
+        }
+
+        function savePiles() {
+          try {
+            localStorage.setItem(snowStorageKey, JSON.stringify(savedPiles));
+          } catch(e) {}
+        }
+
+        // Salva automaticamente i cumuli ogni 1.5s e prima della chiusura
+        setInterval(savePiles, 1500);
+        window.addEventListener('beforeunload', savePiles);
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) savePiles();
+        });
+
+        // Frotte di fiocchi con profondità, gravità e oscillazione vento
+        const flakeCount = Math.min(Math.floor(vw / 8), 115);
+        const flakes = [];
+        for (let i = 0; i < flakeCount; i++) {
+          const depth = Math.random() * 0.85 + 0.35;
+          flakes.push({
+            x: Math.random() * vw,
+            y: Math.random() * vh,
+            r: (Math.random() * 2.2 + 1.0) * depth,
+            vy: (Math.random() * 1.1 + 0.65) * depth,
+            vx: (Math.random() - 0.5) * 0.4,
+            swayPhase: Math.random() * Math.PI * 2,
+            swaySpeed: Math.random() * 0.025 + 0.01,
+            opacity: Math.min(0.95, 0.45 + depth * 0.45)
+          });
+        }
+
+        // Particelle generate dalla spazzata dello Spazzaneve
+        let plowParticles = [];
+        let plowing = false;
+        let plowX = 0;
+
+        const btnSnowplow = document.getElementById('btnSnowplow');
+        if (btnSnowplow) {
+          btnSnowplow.addEventListener('click', () => {
+            if (plowing) return;
+            plowing = true;
+            plowX = 0;
+          });
+        }
+
+        function getActiveSurfaces() {
+          const list = [];
+          const header = document.querySelector('header');
+          if (header) {
+            const r = header.getBoundingClientRect();
+            if (r.width > 20) list.push({ id: 'header', rect: r, bins: getPile('header') });
+          }
+          const activeDay = document.querySelector('.day-block.active');
+          if (activeDay) {
+            const r = activeDay.getBoundingClientRect();
+            if (r.width > 20) list.push({ id: 'day_' + currentDayIdx, rect: r, bins: getPile('day_' + currentDayIdx) });
+          }
+          return list;
+        }
+
+        function drawSmoothSnowbank(rect, bins) {
+          let hasAny = false;
+          for (let i = 0; i < BINS; i++) {
+            if (bins[i] > 0.35) { hasAny = true; break; }
+          }
+          if (!hasAny) return;
+          if (rect.top < -30 || rect.top > vh + 30) return;
+
+          const binW = rect.width / BINS;
+          const baseY = rect.top + 3;
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(rect.left + 4, baseY);
+          for (let i = 0; i < BINS; i++) {
+            const cx = rect.left + (i + 0.5) * binW;
+            const cy = baseY - bins[i];
+            if (i === 0) {
+              ctx.lineTo(cx, cy);
+            } else {
+              const prevX = rect.left + (i - 0.5) * binW;
+              const prevY = baseY - bins[i - 1];
+              ctx.quadraticCurveTo(prevX, prevY, (prevX + cx) / 2, (prevY + cy) / 2);
+            }
+          }
+          ctx.lineTo(rect.right - 4, baseY);
+          ctx.closePath();
+
+          const grad = ctx.createLinearGradient(0, baseY - MAX_PILE, 0, baseY);
+          grad.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+          grad.addColorStop(1, 'rgba(224, 242, 254, 0.88)');
+          ctx.fillStyle = grad;
+          ctx.shadowColor = 'rgba(255, 255, 255, 0.45)';
+          ctx.shadowBlur = 6;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        let tickTime = 0;
+        function animateSnow() {
+          tickTime += 0.015;
+          ctx.clearRect(0, 0, vw, vh);
+          const wind = Math.sin(tickTime * 0.7) * 0.45;
+          const surfaces = getActiveSurfaces();
+
+          // Gestione Spazzaneve in tempo reale
+          if (plowing) {
+            plowX += Math.max(14, vw / 24);
+            // Effetto scia lama spazzaneve
+            ctx.save();
+            const plowGrad = ctx.createLinearGradient(plowX - 30, 0, plowX + 10, 0);
+            plowGrad.addColorStop(0, 'rgba(56, 189, 248, 0)');
+            plowGrad.addColorStop(0.8, 'rgba(56, 189, 248, 0.35)');
+            plowGrad.addColorStop(1, 'rgba(255, 255, 255, 0.7)');
+            ctx.fillStyle = plowGrad;
+            ctx.fillRect(plowX - 30, 0, 40, vh);
+            ctx.restore();
+
+            surfaces.forEach(s => {
+              const binW = s.rect.width / BINS;
+              for (let i = 0; i < BINS; i++) {
+                const bx = s.rect.left + (i + 0.5) * binW;
+                if (bx <= plowX && s.bins[i] > 0.4) {
+                  const chunks = Math.min(3, Math.ceil(s.bins[i] / 5));
+                  for (let c = 0; c < chunks; c++) {
+                    plowParticles.push({
+                      x: bx,
+                      y: s.rect.top - Math.random() * s.bins[i],
+                      vx: Math.random() * 4.5 + 2.0,
+                      vy: -(Math.random() * 2.5 + 0.5),
+                      r: Math.random() * 2.8 + 1.8,
+                      life: 1.0
+                    });
+                  }
+                  s.bins[i] = 0;
+                }
+              }
+            });
+
+            if (plowX >= vw + 40) {
+              plowing = false;
+              Object.keys(savedPiles).forEach(k => {
+                if (Array.isArray(savedPiles[k])) savedPiles[k].fill(0);
+              });
+              localStorage.removeItem(snowStorageKey);
+            }
+          }
+
+          // Disegna cumuli accumulati sulle superfici
+          surfaces.forEach(s => {
+            drawSmoothSnowbank(s.rect, s.bins);
+          });
+
+          // Aggiorna e disegna fiocchi che cadono + collisione fisica
+          ctx.fillStyle = '#ffffff';
+          for (let i = 0; i < flakes.length; i++) {
+            const f = flakes[i];
+            f.swayPhase += f.swaySpeed;
+            f.x += f.vx + wind + Math.sin(f.swayPhase) * 0.55;
+            f.y += f.vy;
+
+            let landed = false;
+            if (!plowing) {
+              for (let sIdx = 0; sIdx < surfaces.length; sIdx++) {
+                const s = surfaces[sIdx];
+                if (s.rect.top > 4 && s.rect.top < vh - 10 && f.x >= s.rect.left + 4 && f.x <= s.rect.right - 4) {
+                  const binIdx = Math.min(BINS - 1, Math.max(0, Math.floor(((f.x - s.rect.left) / s.rect.width) * BINS)));
+                  const surfaceY = (s.rect.top + 3) - s.bins[binIdx];
+                  if (f.y >= surfaceY && f.y <= s.rect.top + 8) {
+                    if (s.bins[binIdx] < MAX_PILE) {
+                      const add = f.r * 0.55;
+                      s.bins[binIdx] = Math.min(MAX_PILE, s.bins[binIdx] + add);
+                      if (binIdx > 0) s.bins[binIdx - 1] = Math.min(MAX_PILE, s.bins[binIdx - 1] + add * 0.45);
+                      if (binIdx < BINS - 1) s.bins[binIdx + 1] = Math.min(MAX_PILE, s.bins[binIdx + 1] + add * 0.45);
+                    }
+                    f.y = -6;
+                    f.x = Math.random() * vw;
+                    landed = true;
+                    break;
+                  }
+                }
+              }
+            }
+
+            if (!landed) {
+              if (f.y > vh + 5) { f.y = -6; f.x = Math.random() * vw; }
+              if (f.x > vw + 5) f.x = -5;
+              if (f.x < -5) f.x = vw + 5;
+
+              ctx.globalAlpha = f.opacity;
+              ctx.beginPath();
+              ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          // Particelle spazzate dallo Spazzaneve
+          for (let i = plowParticles.length - 1; i >= 0; i--) {
+            const p = plowParticles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.28;
+            p.life -= 0.022;
+            if (p.life <= 0 || p.y > vh + 10) {
+              plowParticles.splice(i, 1);
+              continue;
+            }
+            ctx.globalAlpha = p.life;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.globalAlpha = 1.0;
+          requestAnimationFrame(animateSnow);
+        }
+        animateSnow();
+      } else {
+        // Pioggia Emoji a Tema (Pasqua o Halloween)
+        const emojis = holidayMode === 'pasqua'
+          ? ['🥚', '🐣', '🐰', '🌸', '🌷']
+          : ['🎃', '👻', '🦇', '🕸️', '💀'];
+        const dropCount = Math.min(Math.floor(vw / 36), 28);
+        const drops = [];
+        for (let i = 0; i < dropCount; i++) {
+          drops.push({
+            emoji: emojis[i % emojis.length],
+            x: Math.random() * vw,
+            y: Math.random() * vh,
+            vy: Math.random() * 1.1 + 0.65,
+            swayPhase: Math.random() * Math.PI * 2,
+            swaySpeed: Math.random() * 0.02 + 0.01,
+            rot: (Math.random() - 0.5) * 0.5,
+            rotSpeed: (Math.random() - 0.5) * 0.02,
+            size: Math.random() * 8 + 16,
+            opacity: Math.random() * 0.35 + 0.5
+          });
+        }
+
+        function animateEmojis() {
+          ctx.clearRect(0, 0, vw, vh);
+          for (let i = 0; i < drops.length; i++) {
+            const d = drops[i];
+            d.swayPhase += d.swaySpeed;
+            d.x += Math.sin(d.swayPhase) * 0.6;
+            d.y += d.vy;
+            d.rot += d.rotSpeed;
+
+            if (d.y > vh + 30) {
+              d.y = -25;
+              d.x = Math.random() * vw;
+            }
+
+            ctx.save();
+            ctx.globalAlpha = d.opacity;
+            ctx.translate(d.x, d.y);
+            ctx.rotate(d.rot);
+            ctx.font = `${d.size}px sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(d.emoji, 0, 0);
+            ctx.restore();
+          }
+          requestAnimationFrame(animateEmojis);
+        }
+        animateEmojis();
+      }
+    }
   })();
 </script>
 </body></html>
